@@ -7,6 +7,9 @@ metadata:
 ```
 
 2. assign role to service account
+```bash
+oadm policy add-cluster-role-to-user cluster-admin system:serviceaccount:<projectName or Namespace>:turbo-user
+```
 
 3. create pod with the service account
 
