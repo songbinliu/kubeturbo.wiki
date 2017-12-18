@@ -23,6 +23,16 @@ oadm policy add-cluster-role-to-user cluster-admin system:serviceaccount:<my-nam
 Create the pod with turbo-user service account, instead of the defaultservice account:
 
 ```yaml
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: turbo-config
+data:
+    turbo.conf: |
+        {"communicationConfig":{"serverMeta":{"version":"6.0.2","turboServer":"https://107.115.247.68"},"restAPIConfig":{"opsManagerUserName":"administrator","opsManagerPassword":"*********"}},"targetConfig":{"probeCategory":"CloudNative","targetType":"Kubernetes","address":"https://openshift","username":"kube.user","password":"kube.passwd"}}
+
+---
 apiVersion: v1
 kind: Pod
 metadata:
