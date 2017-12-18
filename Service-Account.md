@@ -19,15 +19,26 @@ oadm policy add-cluster-role-to-user cluster-admin system:serviceaccount:<projec
 apiVersion: v1
 kind: Pod
 metadata:
-  name: test-get-pods 
+  name: kubeturbo
 spec:
   serviceAccount: turbo-user
   containers:
-  - name: test-pod
-    image: beekman9527/kubelet-pod:latest 
-    imagePullPolicy: Always
+  - name: kubeturbo
+    image: vmturbo/kubeturbo:6.0
+    command:
+      - /bin/kubeturbo 
     args:
-    - --v=4
-    - --kubeletHttps=false
-    - --kubeletPort=10255
+      - --v=2
+      - --turboconfig=/etc/kubeturbo/turbo.conf
+      - --usevmware=false
+      - --kubelet-https=true
+      - --kubelet-port=10250
+    volumeMounts:
+    - name: turbo-config
+      mountPath: /etc/kubeturbo
+      readOnly: true
+  volumes:
+  - name: turbo-config
+    configMap:
+      name: turbo-config
 ```
