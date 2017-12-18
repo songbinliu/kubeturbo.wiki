@@ -4,7 +4,6 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: turbo-user
-  namespace: default
 ```
 
 2. assign role to service account
