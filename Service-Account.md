@@ -1,19 +1,26 @@
-1. create service account
+## 1. Create service account ##
+In a designed namespace, create a service account:
+
 ```yaml
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: turbo-user
 ```
+ create it by:
+```console
+oc create -f my-sa.yaml -n <my-namespace>
+```
 
-2. assign role to service account
+## 2. Assign role to service account ##
 `kubeturbo` needs `cluster-admin` role, so the service account should be assigned with `cluster-admin` role.
 
 ```bash
 oadm policy add-cluster-role-to-user cluster-admin system:serviceaccount:<projectName>:turbo-user
 ```
 
-3. create pod with the service account
+## 3. create pod with the service account ##
+Create the pod with turbo-user service account, instead of the defaultservice account:
 
 ```yaml
 apiVersion: v1
@@ -30,7 +37,6 @@ spec:
     args:
       - --v=2
       - --turboconfig=/etc/kubeturbo/turbo.conf
-      - --usevmware=false
       - --kubelet-https=true
       - --kubelet-port=10250
     volumeMounts:
