@@ -1,0 +1,112 @@
+Suppose kubeturbo is going to be deployed in namespace `turbo`
+
+1. create namespace and service account
+```yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: turbo 
+---
+kind: ServiceAccount
+metadata:
+  name: turbo-user
+  namespace: turbo
+```
+
+2. cluster role binding for the service account 
+
+```yaml
+kind: ClusterRoleBinding
+apiVersion: rbac.authorization.k8s.io/v1beta1    
+metadata:
+  name: turbo-all-binding
+  namespace: turbo
+subjects:
+- kind: ServiceAccount
+  name: turbo-user
+  namespace: turbo
+roleRef:
+  kind: ClusterRole
+  name: cluster-admin
+  apiGroup: rbac.authorization.k8s.io  
+```
+
+Note: If openShift version is 3.4, then change the apiVersion to `v1`
+```yaml
+#apiVersion: rbac.authorization.k8s.io/v1beta1   
+kind: ClusterRoleBinding
+apiVersion: v1   
+metadata:
+  name: turbo-all-binding
+  namespace: turbo
+subjects:
+- kind: ServiceAccount
+  name: turbo-user
+  namespace: turbo
+roleRef:
+  kind: ClusterRole
+  name: cluster-admin
+```
+
+3. create a configMap for kubeturbo
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: turbo-config
+  namespace: turbo
+data:
+  turbo.config: |-
+    {
+        "communicationConfig": {
+            "serverMeta": {
+                "version": "6.0.1",
+                "turboServer": "http://10.10.200.80:8080"
+            },
+            "restAPIConfig": {
+                "opsManagerUserName": "administrator",
+                "opsManagerPassword": "a"
+            }
+        }
+    }
+```
+
+4. Create a deployment for kubeturbo
+```yaml
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  name: kubeturbo
+  namespace: turbo
+  labels:
+    app: kubeturbo
+spec:
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: kubeturbo
+    spec:
+      serviceAccount: turbo-user
+      containers:
+        - name: kubeturbo
+          # Replace the image with desired version
+          image: vmturbo/kubeturbo:6.0.1
+          imagePullPolicy: IfNotPresent
+          args:
+            - --turboconfig=/etc/kubeturbo/turbo.config
+            - --v=2
+            # Uncomment the following two args if running in Openshift
+            - --kubelet-https=true
+            - --kubelet-port=10250
+          volumeMounts:
+          - name: turbo-config
+            mountPath: /etc/kubeturbo
+            readOnly: true
+      volumes:
+      - name: turbo-config
+        configMap:
+          name: turbo-config
+      restartPolicy: Always
+```
