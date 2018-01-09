@@ -97,8 +97,9 @@ data:
             }
         },
         "targetConfig": {
-            "targetType": "openShift"        
-       }
+            "targetName": "http://my.openshift.cluster",
+            "targetType": "openshift"
+        }
     }
 ``` 
 A full reference of this JSON content can be found [here](https://github.com/songbinliu/kubeturbo/wiki/Assign-privileges-to-kubeturbo-by-Service-Account-(Openshift)).
