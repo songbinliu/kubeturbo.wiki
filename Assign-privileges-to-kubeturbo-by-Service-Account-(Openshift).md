@@ -60,6 +60,9 @@ spec:
 ```
 
 4. Others
+ The full configuration json for kubeturbo contains `communicationConfig` and `targetConfig `.
+ For kubeturbo 6.0.1+, the `targetConfig` sections can be omitted.
+
 ```JSON
 {
 	"communicationConfig": {
