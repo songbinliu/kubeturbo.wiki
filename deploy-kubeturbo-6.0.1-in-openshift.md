@@ -1,6 +1,6 @@
 Suppose kubeturbo is going to be deployed in namespace `turbo`
 
-1. create namespace and service account
+1. create namespace and a service account
 ```yaml
 ---
 apiVersion: v1
@@ -34,7 +34,6 @@ roleRef:
 
 Note: If openShift version is 3.4, then change the apiVersion to `v1`
 ```yaml
-#apiVersion: rbac.authorization.k8s.io/v1beta1   
 kind: ClusterRoleBinding
 apiVersion: v1   
 metadata:
