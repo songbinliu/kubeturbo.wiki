@@ -133,6 +133,7 @@ spec:
             # Uncomment the following two args if running in Openshift
             - --kubelet-https=true
             - --kubelet-port=10250
+            - --usevmware=true
           volumeMounts:
           - name: turbo-config
             mountPath: /etc/kubeturbo
