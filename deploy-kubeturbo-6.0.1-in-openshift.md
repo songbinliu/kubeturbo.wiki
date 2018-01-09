@@ -76,6 +76,33 @@ data:
     }
 ```
 
+Note: If 
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: turbo-config
+  namespace: ste
+data:
+  turbo.config: |-
+    {
+        "communicationConfig": {
+            "serverMeta": {
+                "version": "6.0.1",
+                "turboServer": "http://10.10.200.80:8080"
+            },
+            "restAPIConfig": {
+                "opsManagerUserName": "administrator",
+                "opsManagerPassword": "a"
+            }
+        },
+        "targetConfig": {
+            "targetType": "openShift"        
+       }
+    }
+``` 
+
+
 4. Create a deployment for kubeturbo
 ```yaml
 apiVersion: extensions/v1beta1
