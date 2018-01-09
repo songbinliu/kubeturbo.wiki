@@ -82,7 +82,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: turbo-config
-  namespace: ste
+  namespace: turbo
 data:
   turbo.config: |-
     {
