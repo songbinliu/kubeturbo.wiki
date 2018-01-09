@@ -76,7 +76,7 @@ data:
     }
 ```
 
-Note: If 
+Note: If it is necessary to change the `targetType`, then add `targetConfig` section.
 ```yaml
 apiVersion: v1
 kind: ConfigMap
@@ -101,6 +101,7 @@ data:
        }
     }
 ``` 
+A full reference of this JSON content can be found [here](https://github.com/songbinliu/kubeturbo/wiki/Assign-privileges-to-kubeturbo-by-Service-Account-(Openshift)).
 
 
 4. Create a deployment for kubeturbo
