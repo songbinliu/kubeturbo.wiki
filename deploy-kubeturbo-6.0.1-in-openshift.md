@@ -32,7 +32,7 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io  
 ```
 
-Note: If openShift version is 3.4, then change the apiVersion to `v1`
+Note1: If openShift version is 3.4, then change the apiVersion to `v1`
 ```yaml
 kind: ClusterRoleBinding
 apiVersion: v1   
@@ -46,6 +46,11 @@ subjects:
 roleRef:
   kind: ClusterRole
   name: cluster-admin
+```
+
+Note2: If `oadm` is available, then it can be even simpler:
+```console
+oadm policy add-cluster-role-to-user cluster-admin system:serviceaccount:turbo:turbo-user
 ```
 
 3. create a configMap for kubeturbo
