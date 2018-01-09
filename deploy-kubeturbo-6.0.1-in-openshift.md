@@ -144,3 +144,4 @@ spec:
           name: turbo-config
       restartPolicy: Always
 ```
+Note: If Openshift version is less than 3.6 (kubernetes 1.6), then add another arg for moveAction `--k8sVersion=1.5`
