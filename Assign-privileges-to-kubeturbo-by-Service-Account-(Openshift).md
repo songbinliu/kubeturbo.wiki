@@ -58,3 +58,27 @@ spec:
     configMap:
       name: turbo-config
 ```
+
+4. Others
+```JSON
+{
+	"communicationConfig": {
+		"serverMeta": {
+                        "version": "6.1.0-SNAPSHOT",
+			"turboServer": "http://localhost:8080"
+		},
+		"restAPIConfig": {
+			"opsManagerUserName": "administrator",
+			"opsManagerPassword": "a"
+		}
+	},
+	"targetConfig": {
+		"probeCategory":"CloudNative-gke1.6-1",
+		"targetType":"Kubernetes-gke",
+		"targetName":"https://gke.1.7.8.songbin",
+		"username":"kube.user",
+		"password":"kube.passwd"
+	}
+}
+
+```
