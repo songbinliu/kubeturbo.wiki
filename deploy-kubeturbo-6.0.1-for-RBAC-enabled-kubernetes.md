@@ -46,7 +46,7 @@ data:
         "communicationConfig": {
             "serverMeta": {
                 "version": "6.0.1",
-                "turboServer": "<Turbo_server_URL>"
+                "turboServer": "https://<Turbo_server_URL>"
             },
             "restAPIConfig": {
                 "opsManagerUserName": "<Turbo_username>",
