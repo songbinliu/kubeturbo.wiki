@@ -1,6 +1,6 @@
 Suppose kubeturbo is going to be deployed in namespace `turbo`
 
-1. create namespace and a service account for kubeturbo
+1. create a namespace and a service account for kubeturbo
 ```yaml
 ---
 apiVersion: v1
