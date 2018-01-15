@@ -1,6 +1,6 @@
 Suppose kubeturbo is going to be deployed in namespace `turbo`
 
-1. create namespace and a service account
+1. create namespace and a service account for kubeturbo
 ```yaml
 ---
 apiVersion: v1
@@ -33,27 +33,6 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io  
 ```
 
-Note1: If openShift version is 3.4, then change the apiVersion to `v1`
-```yaml
-kind: ClusterRoleBinding
-apiVersion: v1   
-metadata:
-  name: turbo-all-binding
-  namespace: turbo
-subjects:
-- kind: ServiceAccount
-  name: turbo-user
-  namespace: turbo
-roleRef:
-  kind: ClusterRole
-  name: cluster-admin
-```
-
-Note2: If `oadm` is available, then it can be even simpler:
-```console
-oadm policy add-cluster-role-to-user cluster-admin system:serviceaccount:turbo:turbo-user
-```
-
 3. create a configMap for kubeturbo
 ```yaml
 apiVersion: v1
@@ -67,42 +46,16 @@ data:
         "communicationConfig": {
             "serverMeta": {
                 "version": "6.0.1",
-                "turboServer": "http://10.10.200.80:8080"
+                "turboServer": "<Turbo_server_URL>"
             },
             "restAPIConfig": {
-                "opsManagerUserName": "administrator",
-                "opsManagerPassword": "a"
+                "opsManagerUserName": "<Turbo_username>",
+                "opsManagerPassword": "<Turbo_password>"
             }
         }
     }
 ```
 
-Note: If it is necessary to change the `targetType`, then add `targetConfig` section.
-```yaml
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: turbo-config
-  namespace: turbo
-data:
-  turbo.config: |-
-    {
-        "communicationConfig": {
-            "serverMeta": {
-                "version": "6.0.1",
-                "turboServer": "http://10.10.200.80:8080"
-            },
-            "restAPIConfig": {
-                "opsManagerUserName": "administrator",
-                "opsManagerPassword": "a"
-            }
-        },
-        "targetConfig": {
-            "targetName": "http://my.openshift.cluster",
-            "targetType": "openshift"
-        }
-    }
-``` 
 A full reference of this JSON content can be found [here](https://github.com/songbinliu/kubeturbo/wiki/Assign-privileges-to-kubeturbo-by-Service-Account-(Openshift)).
 
 
@@ -145,4 +98,4 @@ spec:
           name: turbo-config
       restartPolicy: Always
 ```
-Note: If Openshift version is less than 3.6 (kubernetes 1.6), then add another arg for moveAction `--k8sVersion=1.5`
+Note: If Openshift version is less 1.6, then add another arg for moveAction `--k8sVersion=1.5`
