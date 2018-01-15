@@ -1,4 +1,4 @@
-Suppose kubeturbo is going to be deployed in namespace `turbo`
+Suppose kubeturbo is going to be deployed in namespace `turbo`(or any other namespace).
 
 1. create a namespace and a service account for kubeturbo
 ```yaml
