@@ -56,8 +56,6 @@ data:
     }
 ```
 
-A full reference of this JSON content can be found [here](https://github.com/songbinliu/kubeturbo/wiki/Assign-privileges-to-kubeturbo-by-Service-Account-(Openshift)).
-
 
 4. Create a deployment for kubeturbo
 ```yaml
