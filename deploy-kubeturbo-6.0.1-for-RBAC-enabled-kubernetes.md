@@ -84,6 +84,11 @@ spec:
           args:
             - --turboconfig=/etc/kubeturbo/turbo.config
             - --v=2
+            # Uncomment the following two args if running in Openshift
+            #- --kubelet-https=true
+            #- --kubelet-port=10250
+            # Uncomment the following arg if running on a VCenter cluster
+            #- --usevmware=true
           volumeMounts:
           - name: turbo-config
             mountPath: /etc/kubeturbo
