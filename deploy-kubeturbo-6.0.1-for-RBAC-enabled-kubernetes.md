@@ -1,13 +1,19 @@
-Suppose kubeturbo is going to be deployed in namespace `turbo`(or any other namespace).
+> NOTE: The user performing the steps to create a namespace, service account, and `cluster-admin` level binding, will need to have cluster-admin role.
 
-1. create a namespace and a service account for kubeturbo
+Deploy the kubeturbo pod with the following resources:
+
+1. create a namespace
+Use an existing namespace, or create one where to deploy kubeturbo. The yaml examples will use “turbo”.
+
 ```yaml
----
 apiVersion: v1
 kind: Namespace
 metadata:
   name: turbo 
----
+```
+
+2. Create a service account, and add the role of cluster-admin
+```yaml
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -15,8 +21,7 @@ metadata:
   namespace: turbo
 ```
 
-2. cluster role binding for the service account 
-
+Assign `cluster-admin` role by cluster role binding:
 ```yaml
 kind: ClusterRoleBinding
 apiVersion: rbac.authorization.k8s.io/v1beta1    
