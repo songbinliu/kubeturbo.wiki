@@ -3,7 +3,7 @@
 Deploy the kubeturbo pod with the following resources:
 
 1. create a namespace
-Use an existing namespace, or create one where to deploy kubeturbo. The yaml examples will use “turbo”.
+Use an existing namespace, or create one where to deploy kubeturbo. The yaml examples will use `turbo`.
 
 ```yaml
 apiVersion: v1
