@@ -1,4 +1,4 @@
-> NOTE: The user performing the steps to create a namespace, service account, and `cluster-admin` level binding, will need to have cluster-admin role.
+> NOTE: The user performing the steps to create a namespace, service account, and `cluster-admin` clusterrolebinding, will need to have cluster-admin role.
 
 Deploy the kubeturbo pod with the following resources:
 
